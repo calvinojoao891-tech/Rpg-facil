@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>RPG NEXUS</title>
+
+<style>
+
+body{
+margin:0;
+background:#0d0d0d;
+color:white;
+font-family:Arial;
+}
+
+header{
+background:#161616;
+padding:30px;
+text-align:center;
+border-bottom:2px solid #2c2c2c;
+}
+
+header h1{
+font-size:50px;
+margin:0;
+}
+
+.container{
+padding:20px;
+}
+
+.box{
+background:#1b1b1b;
+padding:20px;
+border-radius:20px;
+margin-bottom:20px;
+border:1px solid #333;
+}
+
+input,select,textarea{
+width:100%;
+padding:15px;
+margin-top:10px;
+margin-bottom:10px;
+background:#2a2a2a;
+border:none;
+border-radius:10px;
+color:white;
+font-size:16px;
+box-sizing:border-box;
+}
+
+button{
+width:100%;
+padding:15px;
+background:white;
+color:black;
+border:none;
+border-radius:10px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+margin-top:10px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.card{
+background:#242424;
+padding:15px;
+border-radius:15px;
+margin-top:10px;
+}
+
+.resultado{
+font-size:50px;
+text-align:center;
+margin-top:20px;
+font-weight:bold;
+}
+
+footer{
+text-align:center;
+padding:30px;
+color:gray;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>RPG NEXUS</h1>
+
+<p>
+Hub de RPG completo
+</p>
+
+</header>
+
+<div class="container">
+
+<div class="box">
+
+<h2>Login</h2>
+
+<input type="email" placeholder="Email">
+
+<input type="password" placeholder="Senha">
+
+<button>Entrar</button>
+
+<button>Criar Conta</button>
+
+</div>
+
+<div class="box">
+
+<h2>Criador de Ficha</h2>
+
+<input type="text" placeholder="Nome do personagem">
+
+<select>
+
+<option>Ordem Paranormal</option>
+<option>D&D 5e</option>
+<option>Tormenta 20</option>
+
+</select>
+
+<input type="text" placeholder="Classe">
+
+<input type="text" placeholder="Origem">
+
+<div class="grid">
+
+<input type="number" placeholder="FOR">
+<input type="number" placeholder="DES">
+
+<input type="number" placeholder="CON">
+<input type="number" placeholder="INT">
+
+<input type="number" placeholder="SAB">
+<input type="number" placeholder="CAR">
+
+</div>
+
+<textarea rows="5"
+placeholder="Notas do personagem"></textarea>
+
+<button>Salvar Ficha</button>
+
+<button>Exportar PDF</button>
+
+</div>
+
+<div class="box">
+
+<h2>Rolagem de Dados</h2>
+
+<div class="grid">
+
+<button onclick="rolar(4)">d4</button>
+<button onclick="rolar(6)">d6</button>
+
+<button onclick="rolar(8)">d8</button>
+<button onclick="rolar(10)">d10</button>
+
+<button onclick="rolar(12)">d12</button>
+<button onclick="rolar(20)">d20</button>
+
+</div>
+
+<div class="resultado" id="resultado">
+?
+</div>
+
+</div>
+
+<div class="box">
+
+<h2>IA Narradora</h2>
+
+<textarea rows="6"
+placeholder="Peça histórias, NPCs e campanhas"></textarea>
+
+<button>Gerar Narrativa</button>
+
+</div>
+
+<div class="box">
+
+<h2>Bestiário</h2>
+
+<div class="card">
+<h3>Zumbi de Sangue</h3>
+<p>Criatura paranormal agressiva.</p>
+</div>
+
+<div class="card">
+<h3>Dragão Vermelho</h3>
+<p>Criatura lendária de fogo.</p>
+</div>
+
+</div>
+
+<div class="box">
+
+<h2>Grimório</h2>
+
+<div class="card">
+<h3>Bola de Fogo</h3>
+<p>Magia explosiva em área.</p>
+</div>
+
+<div class="card">
+<h3>Cicatrização</h3>
+<p>Recupera pontos de vida.</p>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+RPG NEXUS © 2026
+
+</footer>
+
+<script>
+
+function rolar(lados){
+
+let resultado =
+Math.floor(Math.random() * lados) + 1;
+
+document.getElementById("resultado")
+.innerHTML = resultado;
+
+}
+
+</script>
+
+</body>
+</html>
